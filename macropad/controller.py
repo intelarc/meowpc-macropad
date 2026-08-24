@@ -20,6 +20,11 @@ from .transport import Transport, TransportError
 #: tool's own pacing
 INTER_FRAME_DELAY = 0.008
 
+#: A flash erase/write takes far longer than a frame gap. The vendor tool never
+#: closes the device, so it never had to think about this; we do, and dropping
+#: the handle mid-erase can abandon the commit. Hold still afterwards.
+COMMIT_DWELL = 0.4
+
 ProgressFn = Callable[[str], None]
 
 
@@ -34,15 +39,23 @@ class WriteResult:
 class Controller:
     """Stateless-ish façade over a :class:`Transport`."""
 
-    def __init__(self, transport: Transport, delay: float = INTER_FRAME_DELAY):
+    def __init__(self, transport: Transport, delay: float = INTER_FRAME_DELAY,
+                 commit_dwell: float = COMMIT_DWELL):
         self.transport = transport
         self.delay = delay
+        self.commit_dwell = commit_dwell
 
     # -- low level -------------------------------------------------------
     def _send(self, payload: bytes) -> None:
         self.transport.write_payload(payload)
         if self.delay:
             time.sleep(self.delay)
+
+    def _commit(self, payload: bytes) -> None:
+        """Send a flash-commit and give the firmware time to finish erasing."""
+        self.transport.write_payload(payload)
+        if self.commit_dwell:
+            time.sleep(self.commit_dwell)
 
     # -- operations ------------------------------------------------------
     def switch_layer(self, layer: int) -> None:
@@ -96,10 +109,10 @@ class Controller:
         if needs_key_commit:
             if progress:
                 progress("Saving to flash...")
-            self._send(protocol.commit_keys())
+            self._commit(protocol.commit_keys())
             frames += 1
         if needs_led_commit:
-            self._send(protocol.commit_led())
+            self._commit(protocol.commit_led())
             frames += 1
 
         return WriteResult(frames, assignments, needs_key_commit, needs_led_commit)

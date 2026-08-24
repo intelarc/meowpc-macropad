@@ -146,7 +146,7 @@ class TestControllerBatching(unittest.TestCase):
     def setUp(self):
         self.t = FakeTransport()
         self.t.open()
-        self.c = Controller(self.t, delay=0)
+        self.c = Controller(self.t, delay=0, commit_dwell=0)
 
     def test_single_commit_for_many_keys(self):
         prof = Profile()

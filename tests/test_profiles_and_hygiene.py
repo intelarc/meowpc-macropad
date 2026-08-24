@@ -87,7 +87,7 @@ class TestNoPolling(unittest.TestCase):
     def test_writing_never_enumerates(self):
         t = FakeTransport()
         t.open()
-        c = Controller(t, delay=0)
+        c = Controller(t, delay=0, commit_dwell=0)
         prof = Profile()
         prof.set(1, Control.KEY1, parse_keyboard("ctrl+c"))
         prof.set(1, Control.KNOB_LEFT, ConsumerAction(CONSUMER["volume_up"]))
@@ -112,7 +112,7 @@ class TestDisconnectHandling(unittest.TestCase):
         t = FakeTransport()
         t.open()
         t.fail_after = 2
-        c = Controller(t, delay=0)
+        c = Controller(t, delay=0, commit_dwell=0)
         prof = Profile()
         for ctrl in (Control.KEY1, Control.KEY2, Control.KEY3):
             prof.set(1, ctrl, parse_keyboard("ctrl+c"))
@@ -122,7 +122,7 @@ class TestDisconnectHandling(unittest.TestCase):
 
     def test_write_without_connection_is_rejected(self):
         t = FakeTransport()
-        c = Controller(t, delay=0)
+        c = Controller(t, delay=0, commit_dwell=0)
         with self.assertRaises(transport_mod.TransportError):
             c.switch_layer(1)
 
@@ -133,7 +133,7 @@ class TestCancellation(unittest.TestCase):
     def test_cancel_stops_the_write(self):
         t = FakeTransport()
         t.open()
-        c = Controller(t, delay=0)
+        c = Controller(t, delay=0, commit_dwell=0)
         prof = Profile()
         for ctrl in Control:
             prof.set(1, ctrl, parse_keyboard("ctrl+c"))
