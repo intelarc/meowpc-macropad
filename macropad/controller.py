@@ -1,0 +1,111 @@
+"""Orchestration: turn a :class:`Profile` into device writes.
+
+Batches every pending change into **one** flash commit (spec §6.9 — flash has
+finite write cycles), and never writes anything unless explicitly asked.
+"""
+
+from __future__ import annotations
+
+import time
+from dataclasses import dataclass
+from typing import Callable, Iterable
+
+from . import protocol
+from .actions import Action, LedAction
+from .model import LAYERS, Control
+from .profiles import Profile
+from .transport import Transport, TransportError
+
+#: the firmware needs a short gap between frames; measured against the vendor
+#: tool's own pacing
+INTER_FRAME_DELAY = 0.008
+
+ProgressFn = Callable[[str], None]
+
+
+@dataclass
+class WriteResult:
+    frames: int
+    assignments: int
+    committed_keys: bool
+    committed_led: bool
+
+
+class Controller:
+    """Stateless-ish façade over a :class:`Transport`."""
+
+    def __init__(self, transport: Transport, delay: float = INTER_FRAME_DELAY):
+        self.transport = transport
+        self.delay = delay
+
+    # -- low level -------------------------------------------------------
+    def _send(self, payload: bytes) -> None:
+        self.transport.write_payload(payload)
+        if self.delay:
+            time.sleep(self.delay)
+
+    # -- operations ------------------------------------------------------
+    def switch_layer(self, layer: int) -> None:
+        """Change the device's active layer. Does not touch flash."""
+        self._send(protocol.switch_layer(layer))
+
+    def write_assignments(
+        self,
+        profile: Profile,
+        layers: Iterable[int] | None = None,
+        progress: ProgressFn | None = None,
+        cancel: Callable[[], bool] | None = None,
+    ) -> WriteResult:
+        """
+        Write the given layers of ``profile`` to the device and commit once.
+
+        ``cancel`` is polled between frames so a wedged or long write can be
+        abandoned from the UI (spec §6.7).
+        """
+        layers = list(layers) if layers is not None else list(LAYERS)
+        frames = 0
+        assignments = 0
+        needs_key_commit = False
+        needs_led_commit = False
+
+        for layer in layers:
+            table = profile.assignments.get(layer) or {}
+            if not table:
+                continue
+            if cancel and cancel():
+                raise TransportError("Write cancelled.")
+            if progress:
+                progress(f"Layer {layer}...")
+            self._send(protocol.switch_layer(layer))
+            frames += 1
+
+            for control, action in sorted(table.items(), key=lambda kv: int(kv[0])):
+                if cancel and cancel():
+                    raise TransportError("Write cancelled.")
+                payloads, commit = protocol.encode_assignment(control, layer, action)
+                for payload in payloads:
+                    self._send(payload)
+                    frames += 1
+                assignments += 1
+                if isinstance(action, LedAction):
+                    needs_led_commit = True
+                else:
+                    needs_key_commit = True
+
+        # one commit per kind, at the very end
+        if needs_key_commit:
+            if progress:
+                progress("Saving to flash...")
+            self._send(protocol.commit_keys())
+            frames += 1
+        if needs_led_commit:
+            self._send(protocol.commit_led())
+            frames += 1
+
+        return WriteResult(frames, assignments, needs_key_commit, needs_led_commit)
+
+    def write_single(self, control: Control, layer: int, action: Action) -> WriteResult:
+        """Assign one control and commit — used by the PoC and the key tester."""
+        prof = Profile()
+        prof.set(layer, control, action)
+        return self.write_assignments(prof, layers=[layer])

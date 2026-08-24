@@ -1,7 +1,8 @@
 # Wire protocol — `1189:8890` macropad
 
-Status: **Phase 0, decompilation complete, partially hardware-verified.**
-USB capture (spec §4b) not yet done — see [Open questions](#open-questions).
+Status: **Phase 0 complete.** Decompilation done; transport hardware-verified.
+USB capture (spec §4b) waived by the owner — payload values are being confirmed
+by live write test instead. See [Open questions](#open-questions).
 
 Derived from the vendor `MINI KeyBoard.exe` (unobfuscated .NET 4.0, ships a
 PDB) and checked against the physical device, which was connected throughout.
@@ -105,14 +106,15 @@ byte 4 : modifier bitmask
 byte 5 : HID keycode
 ```
 
-`type` (low nibble of byte 1):
+`type` (low nibble of byte 1). Taken from the `*General_Char_Set` helpers,
+each of which ORs its own constant into byte 1:
 
-| Value | Meaning |
-|---|---|
-| `1` | keyboard |
-| `2` | mouse |
-| `3` | consumer / multimedia |
-| `8` | LED |
+| Value | Meaning | Source |
+|---|---|---|
+| `1` | keyboard | `Download_Click` loop branch |
+| `2` | **consumer / multimedia** | `MULGeneral_Char_Set` ORs `2` |
+| `3` | **mouse** | `MouseGeneral_Char_Set` ORs `3` |
+| `8` | LED | `LEDGeneral_Char_Set` ORs `8` |
 
 Modifier bitmask is the standard HID one:
 `0x01` LCtrl, `0x02` LShift, `0x04` LAlt, `0x08` LGui, and `<<4` for the right
@@ -121,13 +123,17 @@ against the vendor's own tables (`a`=`0x04`, `f4`=`0x3D`, `enter`=`0x28`).
 
 ### Key IDs
 
+The firmware's id space covers the whole product family:
+
 | Control | ID |
 |---|---|
 | `KEY1` … `KEY12` | `1` … `12` |
 | Knob 1 — left / press / right | `13` / `14` / `15` |
 | Knob 2 — left / press / right | `16` / `17` / `18` |
 
-> **There is no knob 3.** See [§6](#6-hardware-scope-conflict).
+**This pad populates only `1`, `2`, `3` (the three keys) and `13`, `14`, `15`
+(the single knob's turn-left / press / turn-right).** Everything else belongs
+to larger models. See [§6](#6-hardware-scope).
 
 ### Assignment sequence
 
@@ -145,11 +151,46 @@ where `HH = (layer<<4)|type`, `NN` = step count.
 
 Non-keyboard types reuse the header and repack the payload tail:
 
-| Type | Payload bytes 2.. |
+#### Type 2 — consumer / multimedia
+
+```
+byte 2 : HID Consumer Page usage, low byte
+byte 3 : usage high byte (always 0 for the supported set)
+```
+
+The vendor tool branches on the negotiated report ID; **the report-ID-3 path
+this device uses emits standard HID Consumer Page usages**, exactly as spec §4
+anticipated:
+
+| Action | Usage |
 |---|---|
-| `2` mouse | `[2]`,`[3]` = two mouse bytes, then commit **keys** |
-| `3` consumer | `[2]`…`[6]` = five bytes, then commit **keys** |
-| `8` LED | `[2]` = mode byte, then commit **LED** (`AA A1`) |
+| Play / Pause | `0xCD` |
+| Next track | `0xB5` |
+| Previous track | `0xB6` |
+| Mute | `0xE2` |
+| Volume up | `0xE9` |
+| Volume down | `0xEA` |
+
+#### Type 3 — mouse
+
+```
+byte 2 : button mask   1 = left, 2 = right, 4 = middle
+byte 3 : X delta
+byte 4 : Y delta
+byte 5 : wheel delta   signed; 0x01 = up, 0xFF = down
+byte 6 : modifier bitmask (for Ctrl/Shift/Alt + wheel)
+```
+
+#### Type 8 — LED
+
+```
+byte 0 : 0xB0        pseudo key id, not a physical key
+byte 2 : mode index  0, 1 or 2
+```
+
+Committed with `AA A1` rather than `AA AA`. Only a mode index exists in the
+protocol — no colour, brightness or speed field was found anywhere in the
+vendor binary, so those controls are deliberately not offered in our UI.
 
 ## 4. Reading back from the device
 
@@ -182,13 +223,25 @@ Confirmed from IL, matching the process dump in the spec:
 - `HidLib.Check_Disconnect` calls `HidDevice.IsConnected`, which re-opens the
   device path on every call.
 
-## 6. Hardware scope conflict
+## 6. Hardware scope
 
-**Spec §2 says 3 keys and 3 knobs (`K1`,`K2`,`K3`) = 9 knob actions. The vendor
-binary does not agree, and this needs your answer before the data model is
-built.**
+**Resolved with the owner: the pad has 3 keys and 1 knob.**
 
-Evidence from `FormMain.InitializeComponent`:
+Spec §2 originally read the vendor UI's `K1`/`K2`/`K3` rows as three knobs. They
+are three *knob slots* for the product family; a single knob's three **actions**
+(turn left, press, turn right) are the `_Left` / `_Centre` / `_Right` entries
+within one row. This pad populates row 1 only.
+
+So the real control set is 6 assignable actions per layer, 18 across all three
+layers:
+
+| Control | Key id |
+|---|---|
+| Key 1 / 2 / 3 | `1` / `2` / `3` |
+| Knob turn left / press / turn right | `13` / `14` / `15` |
+
+Supporting evidence from `FormMain.InitializeComponent` — the vendor tool is
+also incomplete for the larger models it claims to cover:
 
 | Control | Designer field exists | Click handler wired |
 |---|---|---|
@@ -197,26 +250,21 @@ Evidence from `FormMain.InitializeComponent`:
 | `K1_*`, `K2_*` | yes | **yes** |
 | **`K3_Left/Centre/Right`** | yes | **no — dead control** |
 
-`K3_*` buttons are drawn but wired to nothing, and no code path anywhere in the
-assembly assigns a key ID above **18**. So the vendor tool **cannot program a
-third knob at all**, and the firmware protocol as used has no ID for one.
-
-Either the pad has 2 knobs, or it has 3 and the vendor tool silently cannot
-configure the third. Resolving this is a hard gate — see the open question
-below.
+`K3_*` and `KEY13`–`KEY16` are drawn but wired to nothing, and no code path
+anywhere in the assembly assigns a key id above **18**. Anyone who owns a pad
+with a third knob simply cannot configure it with the vendor tool.
 
 ## Open questions
 
-1. **Physical layout** — how many keys and knobs does the pad actually have?
-   (Blocking; spec §2.)
-2. **USB capture (spec §4b)** — not yet performed; needs USBPcap installed and
-   the vendor app run against the device. Required to confirm field offsets,
-   the mouse/consumer encodings, and the LED payload, none of which are
-   hardware-verified yet.
-3. **LED payload detail** — only the mode byte and the `AA A1` commit are known.
-   Colour / brightness / speed have not been located in the protocol and may
-   not exist.
-4. **Config read-back** — unproven, see §4.
+1. **USB capture (spec §4b)** — waived by the owner. The IL is unambiguous and
+   the transport is hardware-verified, so the residual risk is confined to the
+   payload *values* for mouse/consumer/LED, which we verify empirically instead
+   by writing a mapping and observing what the pad sends.
+2. **Config read-back** — unproven, see §4. The vendor tool never reads config,
+   so if the firmware supports it, it is undocumented. Profiles are therefore
+   the source of truth on the PC side.
+3. **No firmware version** — see §4. Spec §7.7/§9's "firmware version in the
+   status bar" is dropped; connection state is shown instead.
 
 ## Verification status
 
@@ -226,6 +274,7 @@ below.
 | Config on MI_01 / `0xFF00` | IL + live enumeration | ✅ |
 | Not VIA/QMK | live enumeration | ✅ |
 | 65-byte frame, report ID `0x03` | IL + live write probe | ✅ |
-| Layer / commit opcodes | IL only | ❌ needs capture |
-| Key-assignment layout | IL only | ❌ needs capture |
-| Mouse / consumer / LED payloads | IL only | ❌ needs capture |
+| Layer / commit opcodes | IL only | ⏳ pending live write test |
+| Key-assignment layout | IL only | ⏳ pending live write test |
+| Consumer usages are standard HID | IL (report-ID-3 path) | ⏳ pending live write test |
+| Mouse / LED payloads | IL only | ⏳ pending live write test |
