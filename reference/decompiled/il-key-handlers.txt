@@ -1,0 +1,192 @@
+﻿===== HIDTester.FormMain.KEY1_Click (IL 65 bytes, 0 locals) =====
+  IL_0000: ldsfld KeyParam.KEY_Cur_Page
+  IL_0005: ldc.i4.4
+  IL_0006: bne.un.s ->9
+  IL_0008: ret
+  IL_0009: ldsfld KeyParam.Data_Send_Buff
+  IL_000E: ldsfld KeyParam.KeySet_KeyNum
+  IL_0013: ldc.i4.1
+  IL_0014: stelem.i1
+  IL_0015: ldarg.0
+  IL_0016: call FormMain.Set_Key_Init
+  IL_001B: ldarg.0
+  IL_001C: call FormMain.Clear_Key_Char
+  IL_0021: ldarg.0
+  IL_0022: call FormMain.KEY_Colour_Init
+  IL_0027: ldarg.0
+  IL_0028: ldfld FormMain.KEY1
+  IL_002D: ldc.i4 255 (0xFF)
+  IL_0032: ldc.i4.s 48 (0x30)
+  IL_0034: ldc.i4.s 48 (0x30)
+  IL_0036: call Color.FromArgb
+  IL_003B: callvirt Control.set_BackColor
+  IL_0040: ret
+
+===== HIDTester.FormMain.KEY2_Click (IL 65 bytes, 0 locals) =====
+  IL_0000: ldsfld KeyParam.KEY_Cur_Page
+  IL_0005: ldc.i4.4
+  IL_0006: bne.un.s ->9
+  IL_0008: ret
+  IL_0009: ldsfld KeyParam.Data_Send_Buff
+  IL_000E: ldsfld KeyParam.KeySet_KeyNum
+  IL_0013: ldc.i4.2
+  IL_0014: stelem.i1
+  IL_0015: ldarg.0
+  IL_0016: call FormMain.Set_Key_Init
+  IL_001B: ldarg.0
+  IL_001C: call FormMain.Clear_Key_Char
+  IL_0021: ldarg.0
+  IL_0022: call FormMain.KEY_Colour_Init
+  IL_0027: ldarg.0
+  IL_0028: ldfld FormMain.KEY2
+  IL_002D: ldc.i4 255 (0xFF)
+  IL_0032: ldc.i4.s 48 (0x30)
+  IL_0034: ldc.i4.s 48 (0x30)
+  IL_0036: call Color.FromArgb
+  IL_003B: callvirt Control.set_BackColor
+  IL_0040: ret
+
+===== HIDTester.FormMain.KEY12_Click (IL 66 bytes, 0 locals) =====
+  IL_0000: ldsfld KeyParam.KEY_Cur_Page
+  IL_0005: ldc.i4.4
+  IL_0006: bne.un.s ->9
+  IL_0008: ret
+  IL_0009: ldsfld KeyParam.Data_Send_Buff
+  IL_000E: ldsfld KeyParam.KeySet_KeyNum
+  IL_0013: ldc.i4.s 12 (0x0C)
+  IL_0015: stelem.i1
+  IL_0016: ldarg.0
+  IL_0017: call FormMain.Set_Key_Init
+  IL_001C: ldarg.0
+  IL_001D: call FormMain.Clear_Key_Char
+  IL_0022: ldarg.0
+  IL_0023: call FormMain.KEY_Colour_Init
+  IL_0028: ldarg.0
+  IL_0029: ldfld FormMain.KEY12
+  IL_002E: ldc.i4 255 (0xFF)
+  IL_0033: ldc.i4.s 48 (0x30)
+  IL_0035: ldc.i4.s 48 (0x30)
+  IL_0037: call Color.FromArgb
+  IL_003C: callvirt Control.set_BackColor
+  IL_0041: ret
+
+===== HIDTester.FormMain.K1_Left_Click (IL 66 bytes, 0 locals) =====
+  IL_0000: ldsfld KeyParam.KEY_Cur_Page
+  IL_0005: ldc.i4.4
+  IL_0006: bne.un.s ->9
+  IL_0008: ret
+  IL_0009: ldsfld KeyParam.Data_Send_Buff
+  IL_000E: ldsfld KeyParam.KeySet_KeyNum
+  IL_0013: ldc.i4.s 13 (0x0D)
+  IL_0015: stelem.i1
+  IL_0016: ldarg.0
+  IL_0017: call FormMain.Set_Key_Init
+  IL_001C: ldarg.0
+  IL_001D: call FormMain.Clear_Key_Char
+  IL_0022: ldarg.0
+  IL_0023: call FormMain.KEY_Colour_Init
+  IL_0028: ldarg.0
+  IL_0029: ldfld FormMain.K1_Left
+  IL_002E: ldc.i4 255 (0xFF)
+  IL_0033: ldc.i4.s 48 (0x30)
+  IL_0035: ldc.i4.s 48 (0x30)
+  IL_0037: call Color.FromArgb
+  IL_003C: callvirt Control.set_BackColor
+  IL_0041: ret
+
+===== HIDTester.FormMain.K1_Centre_Click (IL 66 bytes, 0 locals) =====
+  IL_0000: ldsfld KeyParam.KEY_Cur_Page
+  IL_0005: ldc.i4.4
+  IL_0006: bne.un.s ->9
+  IL_0008: ret
+  IL_0009: ldsfld KeyParam.Data_Send_Buff
+  IL_000E: ldsfld KeyParam.KeySet_KeyNum
+  IL_0013: ldc.i4.s 14 (0x0E)
+  IL_0015: stelem.i1
+  IL_0016: ldarg.0
+  IL_0017: call FormMain.Set_Key_Init
+  IL_001C: ldarg.0
+  IL_001D: call FormMain.Clear_Key_Char
+  IL_0022: ldarg.0
+  IL_0023: call FormMain.KEY_Colour_Init
+  IL_0028: ldarg.0
+  IL_0029: ldfld FormMain.K1_Centre
+  IL_002E: ldc.i4 255 (0xFF)
+  IL_0033: ldc.i4.s 48 (0x30)
+  IL_0035: ldc.i4.s 48 (0x30)
+  IL_0037: call Color.FromArgb
+  IL_003C: callvirt Control.set_BackColor
+  IL_0041: ret
+
+===== HIDTester.FormMain.K1_Right_Click (IL 66 bytes, 0 locals) =====
+  IL_0000: ldsfld KeyParam.KEY_Cur_Page
+  IL_0005: ldc.i4.4
+  IL_0006: bne.un.s ->9
+  IL_0008: ret
+  IL_0009: ldsfld KeyParam.Data_Send_Buff
+  IL_000E: ldsfld KeyParam.KeySet_KeyNum
+  IL_0013: ldc.i4.s 15 (0x0F)
+  IL_0015: stelem.i1
+  IL_0016: ldarg.0
+  IL_0017: call FormMain.Set_Key_Init
+  IL_001C: ldarg.0
+  IL_001D: call FormMain.Clear_Key_Char
+  IL_0022: ldarg.0
+  IL_0023: call FormMain.KEY_Colour_Init
+  IL_0028: ldarg.0
+  IL_0029: ldfld FormMain.K1_Right
+  IL_002E: ldc.i4 255 (0xFF)
+  IL_0033: ldc.i4.s 48 (0x30)
+  IL_0035: ldc.i4.s 48 (0x30)
+  IL_0037: call Color.FromArgb
+  IL_003C: callvirt Control.set_BackColor
+  IL_0041: ret
+
+===== HIDTester.FormMain.K2_Left_Click (IL 66 bytes, 0 locals) =====
+  IL_0000: ldsfld KeyParam.KEY_Cur_Page
+  IL_0005: ldc.i4.4
+  IL_0006: bne.un.s ->9
+  IL_0008: ret
+  IL_0009: ldsfld KeyParam.Data_Send_Buff
+  IL_000E: ldsfld KeyParam.KeySet_KeyNum
+  IL_0013: ldc.i4.s 16 (0x10)
+  IL_0015: stelem.i1
+  IL_0016: ldarg.0
+  IL_0017: call FormMain.Set_Key_Init
+  IL_001C: ldarg.0
+  IL_001D: call FormMain.Clear_Key_Char
+  IL_0022: ldarg.0
+  IL_0023: call FormMain.KEY_Colour_Init
+  IL_0028: ldarg.0
+  IL_0029: ldfld FormMain.K2_Left
+  IL_002E: ldc.i4 255 (0xFF)
+  IL_0033: ldc.i4.s 48 (0x30)
+  IL_0035: ldc.i4.s 48 (0x30)
+  IL_0037: call Color.FromArgb
+  IL_003C: callvirt Control.set_BackColor
+  IL_0041: ret
+
+===== HIDTester.FormMain.K2_Right_Click (IL 66 bytes, 0 locals) =====
+  IL_0000: ldsfld KeyParam.KEY_Cur_Page
+  IL_0005: ldc.i4.4
+  IL_0006: bne.un.s ->9
+  IL_0008: ret
+  IL_0009: ldsfld KeyParam.Data_Send_Buff
+  IL_000E: ldsfld KeyParam.KeySet_KeyNum
+  IL_0013: ldc.i4.s 18 (0x12)
+  IL_0015: stelem.i1
+  IL_0016: ldarg.0
+  IL_0017: call FormMain.Set_Key_Init
+  IL_001C: ldarg.0
+  IL_001D: call FormMain.Clear_Key_Char
+  IL_0022: ldarg.0
+  IL_0023: call FormMain.KEY_Colour_Init
+  IL_0028: ldarg.0
+  IL_0029: ldfld FormMain.K2_Right
+  IL_002E: ldc.i4 255 (0xFF)
+  IL_0033: ldc.i4.s 48 (0x30)
+  IL_0035: ldc.i4.s 48 (0x30)
+  IL_0037: call Color.FromArgb
+  IL_003C: callvirt Control.set_BackColor
+  IL_0041: ret
+

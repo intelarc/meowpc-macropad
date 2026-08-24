@@ -1,0 +1,747 @@
+﻿===== HIDTester.FormMain.Download_Click (IL 770 bytes, 4 locals) =====
+  IL_0000: ldc.i4.0
+  IL_0001: stloc.0
+  IL_0002: ldc.i4.s 65 (0x41)
+  IL_0004: newarr Byte
+  IL_0009: stloc.1
+  IL_000A: ldarg.0
+  IL_000B: ldfld FormMain.myHidLib
+  IL_0010: callvirt HidLib.Get_Dev_Sta
+  IL_0015: brtrue.s ->24
+  IL_0017: ret
+  IL_0018: ldloc.1
+  IL_0019: ldc.i4.0
+  IL_001A: ldsfld KeyParam.Data_Send_Buff
+  IL_001F: ldsfld KeyParam.KeySet_KeyNum
+  IL_0024: ldelem.u1
+  IL_0025: stelem.i1
+  IL_0026: ldloc.1
+  IL_0027: ldc.i4.0
+  IL_0028: ldelem.u1
+  IL_0029: brtrue.s ->44
+  IL_002B: ret
+  IL_002C: ldsfld KeyParam.ReportID
+  IL_0031: brtrue.s ->81
+  IL_0033: ldloc.1
+  IL_0034: ldc.i4.1
+  IL_0035: ldsfld KeyParam.Data_Send_Buff
+  IL_003A: ldsfld KeyParam.KeyType_Num
+  IL_003F: ldelema Byte
+  IL_0044: dup
+  IL_0045: ldind.u1
+  IL_0046: ldc.i4.s 15 (0x0F)
+  IL_0048: and
+  IL_0049: conv.u1
+  IL_004A: dup
+  IL_004B: stloc.3
+  IL_004C: stind.i1
+  IL_004D: ldloc.3
+  IL_004E: stelem.i1
+  IL_004F: br.s ->131
+  IL_0051: ldarg.0
+  IL_0052: call FormMain.Send_SwLayer
+  IL_0057: ldloc.1
+  IL_0058: ldc.i4.1
+  IL_0059: ldsfld KeyParam.KEY_Cur_Layer
+  IL_005E: stelem.i1
+  IL_005F: ldloc.1
+  IL_0060: ldc.i4.1
+  IL_0061: ldelema Byte
+  IL_0066: dup
+  IL_0067: ldind.u1
+  IL_0068: ldc.i4.4
+  IL_0069: shl
+  IL_006A: conv.u1
+  IL_006B: stind.i1
+  IL_006C: ldloc.1
+  IL_006D: ldc.i4.1
+  IL_006E: ldelema Byte
+  IL_0073: dup
+  IL_0074: ldind.u1
+  IL_0075: ldsfld KeyParam.Data_Send_Buff
+  IL_007A: ldsfld KeyParam.KeyType_Num
+  IL_007F: ldelem.u1
+  IL_0080: or
+  IL_0081: conv.u1
+  IL_0082: stind.i1
+  IL_0083: ldsfld KeyParam.Data_Send_Buff
+  IL_0088: ldsfld KeyParam.KeyType_Num
+  IL_008D: ldelem.u1
+  IL_008E: ldc.i4.s 15 (0x0F)
+  IL_0090: and
+  IL_0091: ldc.i4.1
+  IL_0092: bne.un ->431
+  IL_0097: ldloc.1
+  IL_0098: ldc.i4.2
+  IL_0099: ldsfld KeyParam.Data_Send_Buff
+  IL_009E: ldsfld KeyParam.KeyGroupCharNum
+  IL_00A3: ldelem.u1
+  IL_00A4: stelem.i1
+  IL_00A5: ldc.i4.0
+  IL_00A6: stloc.0
+  IL_00A7: br ->407
+  IL_00AC: ldloc.1
+  IL_00AD: ldc.i4.3
+  IL_00AE: ldloc.0
+  IL_00AF: stelem.i1
+  IL_00B0: ldloc.0
+  IL_00B1: switch (switch n=6)
+  IL_00CE: br ->340
+  IL_00D3: ldloc.1
+  IL_00D4: ldc.i4.4
+  IL_00D5: ldsfld KeyParam.Data_Send_Buff
+  IL_00DA: ldc.i4.4
+  IL_00DB: ldelem.u1
+  IL_00DC: stelem.i1
+  IL_00DD: ldloc.1
+  IL_00DE: ldc.i4.5
+  IL_00DF: ldc.i4.0
+  IL_00E0: stelem.i1
+  IL_00E1: br.s ->340
+  IL_00E3: ldloc.1
+  IL_00E4: ldc.i4.4
+  IL_00E5: ldsfld KeyParam.Data_Send_Buff
+  IL_00EA: ldc.i4.4
+  IL_00EB: ldelem.u1
+  IL_00EC: stelem.i1
+  IL_00ED: ldloc.1
+  IL_00EE: ldc.i4.5
+  IL_00EF: ldsfld KeyParam.Data_Send_Buff
+  IL_00F4: ldc.i4.5
+  IL_00F5: ldelem.u1
+  IL_00F6: stelem.i1
+  IL_00F7: br.s ->340
+  IL_00F9: ldloc.1
+  IL_00FA: ldc.i4.4
+  IL_00FB: ldsfld KeyParam.Data_Send_Buff
+  IL_0100: ldc.i4.6
+  IL_0101: ldelem.u1
+  IL_0102: stelem.i1
+  IL_0103: ldloc.1
+  IL_0104: ldc.i4.5
+  IL_0105: ldsfld KeyParam.Data_Send_Buff
+  IL_010A: ldc.i4.7
+  IL_010B: ldelem.u1
+  IL_010C: stelem.i1
+  IL_010D: br.s ->340
+  IL_010F: ldloc.1
+  IL_0110: ldc.i4.4
+  IL_0111: ldsfld KeyParam.Data_Send_Buff
+  IL_0116: ldc.i4.8
+  IL_0117: ldelem.u1
+  IL_0118: stelem.i1
+  IL_0119: ldloc.1
+  IL_011A: ldc.i4.5
+  IL_011B: ldsfld KeyParam.Data_Send_Buff
+  IL_0120: ldc.i4.s 9 (0x09)
+  IL_0122: ldelem.u1
+  IL_0123: stelem.i1
+  IL_0124: br.s ->340
+  IL_0126: ldloc.1
+  IL_0127: ldc.i4.4
+  IL_0128: ldsfld KeyParam.Data_Send_Buff
+  IL_012D: ldc.i4.s 10 (0x0A)
+  IL_012F: ldelem.u1
+  IL_0130: stelem.i1
+  IL_0131: ldloc.1
+  IL_0132: ldc.i4.5
+  IL_0133: ldsfld KeyParam.Data_Send_Buff
+  IL_0138: ldc.i4.s 11 (0x0B)
+  IL_013A: ldelem.u1
+  IL_013B: stelem.i1
+  IL_013C: br.s ->340
+  IL_013E: ldloc.1
+  IL_013F: ldc.i4.4
+  IL_0140: ldsfld KeyParam.Data_Send_Buff
+  IL_0145: ldc.i4.s 12 (0x0C)
+  IL_0147: ldelem.u1
+  IL_0148: stelem.i1
+  IL_0149: ldloc.1
+  IL_014A: ldc.i4.5
+  IL_014B: ldsfld KeyParam.Data_Send_Buff
+  IL_0150: ldc.i4.s 13 (0x0D)
+  IL_0152: ldelem.u1
+  IL_0153: stelem.i1
+  IL_0154: ldarg.0
+  IL_0155: ldfld FormMain.WriteMode
+  IL_015A: brtrue.s ->375
+  IL_015C: ldsfld KeyParam.ReportID
+  IL_0161: ldloc.1
+  IL_0162: newobj report..ctor
+  IL_0167: stloc.2
+  IL_0168: ldarg.0
+  IL_0169: ldfld FormMain.myHid
+  IL_016E: ldloc.2
+  IL_016F: callvirt Hid.Write
+  IL_0174: pop
+  IL_0175: br.s ->402
+  IL_0177: ldarg.0
+  IL_0178: ldfld FormMain.WriteMode
+  IL_017D: ldc.i4.1
+  IL_017E: bne.un.s ->402
+  IL_0180: ldarg.0
+  IL_0181: ldfld FormMain.myHidLib
+  IL_0186: ldsfld KeyParam.ReportID
+  IL_018B: ldloc.1
+  IL_018C: callvirt HidLib.WriteDevice
+  IL_0191: pop
+  IL_0192: ldloc.0
+  IL_0193: ldc.i4.1
+  IL_0194: add
+  IL_0195: conv.u1
+  IL_0196: stloc.0
+  IL_0197: ldloc.0
+  IL_0198: ldsfld KeyParam.Data_Send_Buff
+  IL_019D: ldsfld KeyParam.KeyGroupCharNum
+  IL_01A2: ldelem.u1
+  IL_01A3: ble ->172
+  IL_01A8: ldarg.0
+  IL_01A9: call FormMain.Send_WriteFlash_Cmd
+  IL_01AE: ret
+  IL_01AF: ldsfld KeyParam.Data_Send_Buff
+  IL_01B4: ldsfld KeyParam.KeyType_Num
+  IL_01B9: ldelem.u1
+  IL_01BA: ldc.i4.s 15 (0x0F)
+  IL_01BC: and
+  IL_01BD: ldc.i4.2
+  IL_01BE: bne.un.s ->537
+  IL_01C0: ldloc.1
+  IL_01C1: ldc.i4.2
+  IL_01C2: ldsfld KeyParam.Data_Send_Buff
+  IL_01C7: ldc.i4.5
+  IL_01C8: ldelem.u1
+  IL_01C9: stelem.i1
+  IL_01CA: ldloc.1
+  IL_01CB: ldc.i4.3
+  IL_01CC: ldsfld KeyParam.Data_Send_Buff
+  IL_01D1: ldc.i4.6
+  IL_01D2: ldelem.u1
+  IL_01D3: stelem.i1
+  IL_01D4: ldarg.0
+  IL_01D5: ldfld FormMain.WriteMode
+  IL_01DA: brtrue.s ->503
+  IL_01DC: ldsfld KeyParam.ReportID
+  IL_01E1: ldloc.1
+  IL_01E2: newobj report..ctor
+  IL_01E7: stloc.2
+  IL_01E8: ldarg.0
+  IL_01E9: ldfld FormMain.myHid
+  IL_01EE: ldloc.2
+  IL_01EF: callvirt Hid.Write
+  IL_01F4: pop
+  IL_01F5: br.s ->530
+  IL_01F7: ldarg.0
+  IL_01F8: ldfld FormMain.WriteMode
+  IL_01FD: ldc.i4.1
+  IL_01FE: bne.un.s ->530
+  IL_0200: ldarg.0
+  IL_0201: ldfld FormMain.myHidLib
+  IL_0206: ldsfld KeyParam.ReportID
+  IL_020B: ldloc.1
+  IL_020C: callvirt HidLib.WriteDevice
+  IL_0211: pop
+  IL_0212: ldarg.0
+  IL_0213: call FormMain.Send_WriteFlash_Cmd
+  IL_0218: ret
+  IL_0219: ldsfld KeyParam.Data_Send_Buff
+  IL_021E: ldsfld KeyParam.KeyType_Num
+  IL_0223: ldelem.u1
+  IL_0224: ldc.i4.s 15 (0x0F)
+  IL_0226: and
+  IL_0227: ldc.i4.8
+  IL_0228: bne.un.s ->633
+  IL_022A: ldloc.1
+  IL_022B: ldc.i4.2
+  IL_022C: ldsfld KeyParam.Data_Send_Buff
+  IL_0231: ldc.i4.2
+  IL_0232: ldelem.u1
+  IL_0233: stelem.i1
+  IL_0234: ldarg.0
+  IL_0235: ldfld FormMain.WriteMode
+  IL_023A: brtrue.s ->599
+  IL_023C: ldsfld KeyParam.ReportID
+  IL_0241: ldloc.1
+  IL_0242: newobj report..ctor
+  IL_0247: stloc.2
+  IL_0248: ldarg.0
+  IL_0249: ldfld FormMain.myHid
+  IL_024E: ldloc.2
+  IL_024F: callvirt Hid.Write
+  IL_0254: pop
+  IL_0255: br.s ->626
+  IL_0257: ldarg.0
+  IL_0258: ldfld FormMain.WriteMode
+  IL_025D: ldc.i4.1
+  IL_025E: bne.un.s ->626
+  IL_0260: ldarg.0
+  IL_0261: ldfld FormMain.myHidLib
+  IL_0266: ldsfld KeyParam.ReportID
+  IL_026B: ldloc.1
+  IL_026C: callvirt HidLib.WriteDevice
+  IL_0271: pop
+  IL_0272: ldarg.0
+  IL_0273: call FormMain.Send_WriteFlashLED_Cmd
+  IL_0278: ret
+  IL_0279: ldsfld KeyParam.Data_Send_Buff
+  IL_027E: ldsfld KeyParam.KeyType_Num
+  IL_0283: ldelem.u1
+  IL_0284: ldc.i4.s 15 (0x0F)
+  IL_0286: and
+  IL_0287: ldc.i4.3
+  IL_0288: bne.un.s ->769
+  IL_028A: ldloc.1
+  IL_028B: ldc.i4.2
+  IL_028C: ldsfld KeyParam.Data_Send_Buff
+  IL_0291: ldc.i4.5
+  IL_0292: ldelem.u1
+  IL_0293: stelem.i1
+  IL_0294: ldloc.1
+  IL_0295: ldc.i4.3
+  IL_0296: ldsfld KeyParam.Data_Send_Buff
+  IL_029B: ldc.i4.6
+  IL_029C: ldelem.u1
+  IL_029D: stelem.i1
+  IL_029E: ldloc.1
+  IL_029F: ldc.i4.4
+  IL_02A0: ldsfld KeyParam.Data_Send_Buff
+  IL_02A5: ldc.i4.7
+  IL_02A6: ldelem.u1
+  IL_02A7: stelem.i1
+  IL_02A8: ldloc.1
+  IL_02A9: ldc.i4.5
+  IL_02AA: ldsfld KeyParam.Data_Send_Buff
+  IL_02AF: ldc.i4.8
+  IL_02B0: ldelem.u1
+  IL_02B1: stelem.i1
+  IL_02B2: ldloc.1
+  IL_02B3: ldc.i4.6
+  IL_02B4: ldsfld KeyParam.Data_Send_Buff
+  IL_02B9: ldc.i4.s 9 (0x09)
+  IL_02BB: ldelem.u1
+  IL_02BC: stelem.i1
+  IL_02BD: ldarg.0
+  IL_02BE: ldfld FormMain.WriteMode
+  IL_02C3: brtrue.s ->736
+  IL_02C5: ldsfld KeyParam.ReportID
+  IL_02CA: ldloc.1
+  IL_02CB: newobj report..ctor
+  IL_02D0: stloc.2
+  IL_02D1: ldarg.0
+  IL_02D2: ldfld FormMain.myHid
+  IL_02D7: ldloc.2
+  IL_02D8: callvirt Hid.Write
+  IL_02DD: pop
+  IL_02DE: br.s ->763
+  IL_02E0: ldarg.0
+  IL_02E1: ldfld FormMain.WriteMode
+  IL_02E6: ldc.i4.1
+  IL_02E7: bne.un.s ->763
+  IL_02E9: ldarg.0
+  IL_02EA: ldfld FormMain.myHidLib
+  IL_02EF: ldsfld KeyParam.ReportID
+  IL_02F4: ldloc.1
+  IL_02F5: callvirt HidLib.WriteDevice
+  IL_02FA: pop
+  IL_02FB: ldarg.0
+  IL_02FC: call FormMain.Send_WriteFlash_Cmd
+  IL_0301: ret
+
+===== HIDTester.HidLib.WriteDevice (IL 130 bytes, 1 locals) =====
+  IL_0000: ldarg.0
+  IL_0001: ldfld HidLib.wDevice
+  IL_0006: callvirt HidDevice.CreateReport
+  IL_000B: stloc.0
+  IL_000C: ldloc.0
+  IL_000D: ldarg.1
+  IL_000E: callvirt HidReport.set_ReportId
+  IL_0013: ldloc.0
+  IL_0014: callvirt HidReport.get_Data
+  IL_0019: ldc.i4.0
+  IL_001A: ldarg.2
+  IL_001B: ldc.i4.0
+  IL_001C: ldelem.u1
+  IL_001D: stelem.i1
+  IL_001E: ldloc.0
+  IL_001F: callvirt HidReport.get_Data
+  IL_0024: ldc.i4.1
+  IL_0025: ldarg.2
+  IL_0026: ldc.i4.1
+  IL_0027: ldelem.u1
+  IL_0028: stelem.i1
+  IL_0029: ldloc.0
+  IL_002A: callvirt HidReport.get_Data
+  IL_002F: ldc.i4.2
+  IL_0030: ldarg.2
+  IL_0031: ldc.i4.2
+  IL_0032: ldelem.u1
+  IL_0033: stelem.i1
+  IL_0034: ldloc.0
+  IL_0035: callvirt HidReport.get_Data
+  IL_003A: ldc.i4.3
+  IL_003B: ldarg.2
+  IL_003C: ldc.i4.3
+  IL_003D: ldelem.u1
+  IL_003E: stelem.i1
+  IL_003F: ldloc.0
+  IL_0040: callvirt HidReport.get_Data
+  IL_0045: ldc.i4.4
+  IL_0046: ldarg.2
+  IL_0047: ldc.i4.4
+  IL_0048: ldelem.u1
+  IL_0049: stelem.i1
+  IL_004A: ldloc.0
+  IL_004B: callvirt HidReport.get_Data
+  IL_0050: ldc.i4.5
+  IL_0051: ldarg.2
+  IL_0052: ldc.i4.5
+  IL_0053: ldelem.u1
+  IL_0054: stelem.i1
+  IL_0055: ldloc.0
+  IL_0056: callvirt HidReport.get_Data
+  IL_005B: ldc.i4.6
+  IL_005C: ldarg.2
+  IL_005D: ldc.i4.6
+  IL_005E: ldelem.u1
+  IL_005F: stelem.i1
+  IL_0060: ldloc.0
+  IL_0061: callvirt HidReport.get_Data
+  IL_0066: ldc.i4.7
+  IL_0067: ldarg.2
+  IL_0068: ldc.i4.7
+  IL_0069: ldelem.u1
+  IL_006A: stelem.i1
+  IL_006B: ldarg.0
+  IL_006C: ldfld HidLib.wDevice
+  IL_0071: ldloc.0
+  IL_0072: ldc.i4 500 (0x1F4)
+  IL_0077: callvirt HidDevice.WriteReport
+  IL_007C: brfalse.s ->128
+  IL_007E: ldc.i4.1
+  IL_007F: ret
+  IL_0080: ldc.i4.0
+  IL_0081: ret
+
+===== HID.Hid.Write (IL 120 bytes, 4 locals) =====
+  IL_0000: ldarg.0
+  IL_0001: ldfld Hid.deviceOpened
+  IL_0006: brfalse.s ->116
+  IL_0008: ldarg.0
+  IL_0009: ldfld Hid.outputReportLength
+  IL_000E: newarr Byte
+  IL_0013: stloc.0
+  IL_0014: ldloc.0
+  IL_0015: ldc.i4.0
+  IL_0016: ldarg.1
+  IL_0017: ldfld report.reportID
+  IL_001C: stelem.i1
+  IL_001D: ldc.i4.0
+  IL_001E: stloc.1
+  IL_001F: ldarg.1
+  IL_0020: ldfld report.reportBuff
+  IL_0025: ldlen
+  IL_0026: conv.i4
+  IL_0027: ldarg.0
+  IL_0028: ldfld Hid.outputReportLength
+  IL_002D: ldc.i4.1
+  IL_002E: sub
+  IL_002F: bge.s ->60
+  IL_0031: ldarg.1
+  IL_0032: ldfld report.reportBuff
+  IL_0037: ldlen
+  IL_0038: conv.i4
+  IL_0039: stloc.1
+  IL_003A: br.s ->69
+  IL_003C: ldarg.0
+  IL_003D: ldfld Hid.outputReportLength
+  IL_0042: ldc.i4.1
+  IL_0043: sub
+  IL_0044: stloc.1
+  IL_0045: ldc.i4.1
+  IL_0046: stloc.2
+  IL_0047: br.s ->90
+  IL_0049: ldloc.0
+  IL_004A: ldloc.2
+  IL_004B: ldarg.1
+  IL_004C: ldfld report.reportBuff
+  IL_0051: ldloc.2
+  IL_0052: ldc.i4.1
+  IL_0053: sub
+  IL_0054: ldelem.u1
+  IL_0055: stelem.i1
+  IL_0056: ldloc.2
+  IL_0057: ldc.i4.1
+  IL_0058: add
+  IL_0059: stloc.2
+  IL_005A: ldloc.2
+  IL_005B: ldloc.1
+  IL_005C: ble.s ->73
+  IL_005E: ldarg.0
+  IL_005F: ldfld Hid.hidDevice
+  IL_0064: ldloc.0
+  IL_0065: ldc.i4.0
+  IL_0066: ldc.i4.s 65 (0x41)
+  IL_0068: callvirt Stream.Write
+  IL_006D: ldc.i4.0
+  IL_006E: stloc.3
+  IL_006F: leave.s ->118
+  IL_0071: pop
+  IL_0072: leave.s ->116
+  IL_0074: ldc.i4.4
+  IL_0075: ret
+  IL_0076: ldloc.3
+  IL_0077: ret
+
+===== HIDTester.FormMain.Send_SwLayer (IL 96 bytes, 2 locals) =====
+  IL_0000: ldc.i4.s 65 (0x41)
+  IL_0002: newarr Byte
+  IL_0007: stloc.0
+  IL_0008: ldloc.0
+  IL_0009: ldc.i4.0
+  IL_000A: ldc.i4 161 (0xA1)
+  IL_000F: stelem.i1
+  IL_0010: ldloc.0
+  IL_0011: ldc.i4.1
+  IL_0012: ldsfld KeyParam.KEY_Cur_Layer
+  IL_0017: stelem.i1
+  IL_0018: ldloc.0
+  IL_0019: ldc.i4.1
+  IL_001A: ldelem.u1
+  IL_001B: brtrue.s ->33
+  IL_001D: ldloc.0
+  IL_001E: ldc.i4.1
+  IL_001F: ldc.i4.1
+  IL_0020: stelem.i1
+  IL_0021: ldarg.0
+  IL_0022: ldfld FormMain.WriteMode
+  IL_0027: brtrue.s ->68
+  IL_0029: ldsfld KeyParam.ReportID
+  IL_002E: ldloc.0
+  IL_002F: newobj report..ctor
+  IL_0034: stloc.1
+  IL_0035: ldarg.0
+  IL_0036: ldfld FormMain.myHid
+  IL_003B: ldloc.1
+  IL_003C: callvirt Hid.Write
+  IL_0041: conv.u1
+  IL_0042: pop
+  IL_0043: ret
+  IL_0044: ldarg.0
+  IL_0045: ldfld FormMain.WriteMode
+  IL_004A: ldc.i4.1
+  IL_004B: bne.un.s ->95
+  IL_004D: ldarg.0
+  IL_004E: ldfld FormMain.myHidLib
+  IL_0053: ldsfld KeyParam.ReportID
+  IL_0058: ldloc.0
+  IL_0059: callvirt HidLib.WriteDevice
+  IL_005E: pop
+  IL_005F: ret
+
+===== HIDTester.FormMain.KeyBoardVersion_Check (IL 217 bytes, 2 locals) =====
+  IL_0000: ldc.i4.s 65 (0x41)
+  IL_0002: newarr Byte
+  IL_0007: stloc.0
+  IL_0008: ldc.i4.0
+  IL_0009: stsfld KeyParam.ReportID
+  IL_000E: ldloc.0
+  IL_000F: ldc.i4.0
+  IL_0010: ldc.i4.0
+  IL_0011: stelem.i1
+  IL_0012: ldloc.0
+  IL_0013: ldc.i4.1
+  IL_0014: ldc.i4.0
+  IL_0015: stelem.i1
+  IL_0016: ldarg.0
+  IL_0017: ldfld FormMain.WriteMode
+  IL_001C: brtrue.s ->111
+  IL_001E: ldsfld KeyParam.ReportID
+  IL_0023: ldloc.0
+  IL_0024: newobj report..ctor
+  IL_0029: stloc.1
+  IL_002A: ldarg.0
+  IL_002B: ldfld FormMain.myHid
+  IL_0030: ldloc.1
+  IL_0031: callvirt Hid.Write
+  IL_0036: conv.u1
+  IL_0037: brtrue.s ->64
+  IL_0039: ldc.i4.0
+  IL_003A: stsfld KeyParam.ReportID
+  IL_003F: ret
+  IL_0040: ldc.i4.2
+  IL_0041: stsfld KeyParam.ReportID
+  IL_0046: ldsfld KeyParam.ReportID
+  IL_004B: ldloc.0
+  IL_004C: newobj report..ctor
+  IL_0051: stloc.1
+  IL_0052: ldarg.0
+  IL_0053: ldfld FormMain.myHid
+  IL_0058: ldloc.1
+  IL_0059: callvirt Hid.Write
+  IL_005E: conv.u1
+  IL_005F: brtrue.s ->104
+  IL_0061: ldc.i4.2
+  IL_0062: stsfld KeyParam.ReportID
+  IL_0067: ret
+  IL_0068: ldc.i4.3
+  IL_0069: stsfld KeyParam.ReportID
+  IL_006E: ret
+  IL_006F: ldarg.0
+  IL_0070: ldfld FormMain.WriteMode
+  IL_0075: ldc.i4.1
+  IL_0076: bne.un.s ->216
+  IL_0078: ldc.i4.3
+  IL_0079: stsfld KeyParam.ReportID
+  IL_007E: ldarg.0
+  IL_007F: ldfld FormMain.myHidLib
+  IL_0084: ldsfld KeyParam.ReportID
+  IL_0089: ldloc.0
+  IL_008A: callvirt HidLib.WriteDevice
+  IL_008F: brfalse.s ->152
+  IL_0091: ldc.i4.3
+  IL_0092: stsfld KeyParam.ReportID
+  IL_0097: ret
+  IL_0098: ldc.i4.0
+  IL_0099: stsfld KeyParam.ReportID
+  IL_009E: ldarg.0
+  IL_009F: ldfld FormMain.myHidLib
+  IL_00A4: ldsfld KeyParam.ReportID
+  IL_00A9: ldloc.0
+  IL_00AA: callvirt HidLib.WriteDevice
+  IL_00AF: brfalse.s ->184
+  IL_00B1: ldc.i4.0
+  IL_00B2: stsfld KeyParam.ReportID
+  IL_00B7: ret
+  IL_00B8: ldc.i4.2
+  IL_00B9: stsfld KeyParam.ReportID
+  IL_00BE: ldarg.0
+  IL_00BF: ldfld FormMain.myHidLib
+  IL_00C4: ldsfld KeyParam.ReportID
+  IL_00C9: ldloc.0
+  IL_00CA: callvirt HidLib.WriteDevice
+  IL_00CF: brfalse.s ->216
+  IL_00D1: ldc.i4.2
+  IL_00D2: stsfld KeyParam.ReportID
+  IL_00D7: ret
+  IL_00D8: ret
+
+===== HIDTester.FormMain.Btn_OnClick (IL 409 bytes, 1 locals) =====
+  IL_0000: ldarg.1
+  IL_0001: isinst Button
+  IL_0006: callvirt Control.get_Text
+  IL_000B: stloc.0
+  IL_000C: ldloc.0
+  IL_000D: ldstr "KEY"
+  IL_0012: call String.op_Equality
+  IL_0017: brtrue.s ->87
+  IL_0019: ldloc.0
+  IL_001A: ldstr "Ctrl Shift Alt"
+  IL_001F: call String.op_Equality
+  IL_0024: brtrue.s ->149
+  IL_0026: ldloc.0
+  IL_0027: ldstr "Multimedia"
+  IL_002C: call String.op_Equality
+  IL_0031: brtrue ->211
+  IL_0036: ldloc.0
+  IL_0037: ldstr "LED"
+  IL_003C: call String.op_Equality
+  IL_0041: brtrue ->273
+  IL_0046: ldloc.0
+  IL_0047: ldstr "Mouse"
+  IL_004C: call String.op_Equality
+  IL_0051: brtrue ->341
+  IL_0056: ret
+  IL_0057: ldarg.0
+  IL_0058: ldfld FormMain.splitContainer1
+  IL_005D: callvirt SplitContainer.get_Panel2
+  IL_0062: callvirt Control.get_Controls
+  IL_0067: callvirt ControlCollection.Clear
+  IL_006C: newobj BasicKeys..ctor
+  IL_0071: dup
+  IL_0072: ldarg.0
+  IL_0073: ldfld FormMain.splitContainer1
+  IL_0078: callvirt SplitContainer.get_Panel2
+  IL_007D: callvirt Control.set_Parent
+  IL_0082: dup
+  IL_0083: ldc.i4.5
+  IL_0084: callvirt Control.set_Dock
+  IL_0089: callvirt Control.Show
+  IL_008E: ldc.i4.1
+  IL_008F: stsfld KeyParam.KEY_Cur_Page
+  IL_0094: ret
+  IL_0095: ldarg.0
+  IL_0096: ldfld FormMain.splitContainer1
+  IL_009B: callvirt SplitContainer.get_Panel2
+  IL_00A0: callvirt Control.get_Controls
+  IL_00A5: callvirt ControlCollection.Clear
+  IL_00AA: newobj FunKey..ctor
+  IL_00AF: dup
+  IL_00B0: ldarg.0
+  IL_00B1: ldfld FormMain.splitContainer1
+  IL_00B6: callvirt SplitContainer.get_Panel2
+  IL_00BB: callvirt Control.set_Parent
+  IL_00C0: dup
+  IL_00C1: ldc.i4.5
+  IL_00C2: callvirt Control.set_Dock
+  IL_00C7: callvirt Control.Show
+  IL_00CC: ldc.i4.2
+  IL_00CD: stsfld KeyParam.KEY_Cur_Page
+  IL_00D2: ret
+  IL_00D3: ldarg.0
+  IL_00D4: ldfld FormMain.splitContainer1
+  IL_00D9: callvirt SplitContainer.get_Panel2
+  IL_00DE: callvirt Control.get_Controls
+  IL_00E3: callvirt ControlCollection.Clear
+  IL_00E8: newobj MULKey..ctor
+  IL_00ED: dup
+  IL_00EE: ldarg.0
+  IL_00EF: ldfld FormMain.splitContainer1
+  IL_00F4: callvirt SplitContainer.get_Panel2
+  IL_00F9: callvirt Control.set_Parent
+  IL_00FE: dup
+  IL_00FF: ldc.i4.5
+  IL_0100: callvirt Control.set_Dock
+  IL_0105: callvirt Control.Show
+  IL_010A: ldc.i4.3
+  IL_010B: stsfld KeyParam.KEY_Cur_Page
+  IL_0110: ret
+  IL_0111: ldarg.0
+  IL_0112: ldfld FormMain.splitContainer1
+  IL_0117: callvirt SplitContainer.get_Panel2
+  IL_011C: callvirt Control.get_Controls
+  IL_0121: callvirt ControlCollection.Clear
+  IL_0126: newobj LEDkey..ctor
+  IL_012B: dup
+  IL_012C: ldarg.0
+  IL_012D: ldfld FormMain.splitContainer1
+  IL_0132: callvirt SplitContainer.get_Panel2
+  IL_0137: callvirt Control.set_Parent
+  IL_013C: dup
+  IL_013D: ldc.i4.5
+  IL_013E: callvirt Control.set_Dock
+  IL_0143: callvirt Control.Show
+  IL_0148: ldarg.0
+  IL_0149: call FormMain.Key_Clear_Fun
+  IL_014E: ldc.i4.4
+  IL_014F: stsfld KeyParam.KEY_Cur_Page
+  IL_0154: ret
+  IL_0155: ldarg.0
+  IL_0156: ldfld FormMain.splitContainer1
+  IL_015B: callvirt SplitContainer.get_Panel2
+  IL_0160: callvirt Control.get_Controls
+  IL_0165: callvirt ControlCollection.Clear
+  IL_016A: newobj MouseKey..ctor
+  IL_016F: dup
+  IL_0170: ldarg.0
+  IL_0171: ldfld FormMain.splitContainer1
+  IL_0176: callvirt SplitContainer.get_Panel2
+  IL_017B: callvirt Control.set_Parent
+  IL_0180: dup
+  IL_0181: ldc.i4.5
+  IL_0182: callvirt Control.set_Dock
+  IL_0187: callvirt Control.Show
+  IL_018C: ldarg.0
+  IL_018D: call FormMain.Key_Clear_Fun
+  IL_0192: ldc.i4.5
+  IL_0193: stsfld KeyParam.KEY_Cur_Page
+  IL_0198: ret
+
