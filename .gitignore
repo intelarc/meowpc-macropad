@@ -1,5 +1,11 @@
+__pycache__/
+*.py[cod]
 bin/
 obj/
 .vs/
 *.user
 publish/
+build/
+dist/
+*.spec
+.venv/
