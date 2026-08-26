@@ -106,13 +106,10 @@ class Controller:
                     needs_key_commit = True
 
         # one commit per kind, at the very end
-        if needs_key_commit:
+        if needs_key_commit or needs_led_commit:
             if progress:
                 progress("Saving to flash...")
             self._commit(protocol.commit_keys())
-            frames += 1
-        if needs_led_commit:
-            self._commit(protocol.commit_led())
             frames += 1
 
         return WriteResult(frames, assignments, needs_key_commit, needs_led_commit)

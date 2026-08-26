@@ -114,7 +114,7 @@ def main(argv: list[str] | None = None) -> int:
     a.add_argument("control", help="key1 | key2 | key3 | knob_left | knob_press | knob_right")
     a.add_argument("keys", nargs="?", default=None, help="e.g. 'ctrl+c' or 'g g'")
     a.add_argument("--text", help="type a literal string instead (max 5 chars)")
-    a.add_argument("--layer", type=int, default=1, choices=(1, 2, 3))
+    a.add_argument("--layer", type=int, default=0, choices=(0, 1, 2))
     a.add_argument("--write", action="store_true",
                    help="actually write to the device's flash")
     a.set_defaults(func=cmd_assign)

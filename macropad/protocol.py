@@ -125,7 +125,9 @@ def encode_assignment(control: Control, layer: int,
     if isinstance(action, MouseAction):
         return encode_mouse(key_id, layer, action), commit_keys()
     if isinstance(action, LedAction):
-        return encode_led(layer, action), commit_led()
+        # VMacropad commits LED with the ordinary AA AA too; the vendor tool also
+        # had AA A1, but the plain commit is the path proven on real hardware.
+        return encode_led(layer, action), commit_keys()
     raise ProtocolError(f"unsupported action type: {type(action).__name__}")
 
 

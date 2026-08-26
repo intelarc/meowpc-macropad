@@ -15,9 +15,18 @@ from __future__ import annotations
 from dataclasses import dataclass
 from enum import IntEnum
 
-LAYER_MIN = 1
-LAYER_MAX = 3
+# Layers are ZERO-based on the wire: 0, 1, 2. The vendor tool's UI counts from
+# 1 and packs (layer << 4) into the header, which is the same encoding -- but
+# writing to "layer 1" therefore lands on the SECOND layer. Confirmed against
+# visiuun/VMacropad, which drives this same hardware with select_layer(0).
+LAYER_MIN = 0
+LAYER_MAX = 2
 LAYERS = range(LAYER_MIN, LAYER_MAX + 1)
+
+
+def layer_label(layer: int) -> str:
+    """Humans count from 1; the wire counts from 0."""
+    return f"Layer {layer + 1}"
 
 #: firmware stores at most this many keystrokes per key
 MAX_STEPS = 5

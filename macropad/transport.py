@@ -85,6 +85,7 @@ class HidTransport:
         self._lock = threading.Lock()
         self.report_id = REPORT_ID_CANDIDATES[0]
         self.write_timeout = write_timeout
+        self._strategy: str | None = None
 
     @property
     def is_open(self) -> bool:
@@ -136,18 +137,38 @@ class HidTransport:
             "different firmware revision than this tool supports.")
 
     def write_payload(self, payload: bytes) -> None:
+        """
+        Send one payload, preferring output reports and falling back to feature
+        reports. Some firmware revisions of this pad only accept one of the two,
+        so we try both and remember which worked (as VMacropad does).
+        """
         with self._lock:
             if self._dev is None:
                 raise TransportError("Not connected to the macropad.")
             frame = build_frame(self.report_id, payload)
-            try:
-                written = self._dev.write(frame)
-            except OSError as exc:
-                self.close()
-                raise TransportError(
-                    "The macropad disconnected while writing.") from exc
-            if written < 0:
-                raise TransportError("The macropad rejected a write.")
+
+            order = ("output", "feature")
+            if self._strategy == "feature":
+                order = ("feature", "output")
+
+            last: Exception | None = None
+            for mode in order:
+                try:
+                    if mode == "output":
+                        written = self._dev.write(frame)
+                    else:
+                        written = self._dev.send_feature_report(frame)
+                    if written is not None and written >= 0:
+                        self._strategy = mode
+                        return
+                except OSError as exc:
+                    last = exc
+                    continue
+
+            self.close()
+            raise TransportError(
+                "The macropad rejected the write and then disconnected."
+                if last else "The macropad rejected the write.")
 
 
 # ---------------------------------------------------------------------------
