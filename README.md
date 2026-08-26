@@ -127,6 +127,14 @@ $t1 = $p.TotalProcessorTime; Start-Sleep 60; $p.Refresh()
 ($p.TotalProcessorTime - $t1).TotalMilliseconds / 60000 / [Environment]::ProcessorCount * 100
 ```
 
+## Licence
+
+MIT — see [`LICENSE`](LICENSE).
+
+The vendor's own tool is **not** redistributed here; only our analysis of it
+(`reference/decompiled/`). Reverse engineering was done for interoperability,
+to make hardware we own work without the vendor's software.
+
 ## Credits
 
 Protocol cross-checked against **[VMacropad](https://github.com/visiuun/VMacropad)**
