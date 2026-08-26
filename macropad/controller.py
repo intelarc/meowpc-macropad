@@ -66,6 +66,7 @@ class Controller:
         self,
         profile: Profile,
         layers: Iterable[int] | None = None,
+        led_mode: int | None = None,
         progress: ProgressFn | None = None,
         cancel: Callable[[], bool] | None = None,
     ) -> WriteResult:
@@ -105,7 +106,16 @@ class Controller:
                 else:
                     needs_key_commit = True
 
-        # one commit per kind, at the very end
+        # backlight is a device-wide setting, not per control
+        if led_mode is not None:
+            self._send(protocol.switch_layer(layers[0] if layers else 0))
+            for payload in protocol.encode_led(layers[0] if layers else 0,
+                                               LedAction(led_mode)):
+                self._send(payload)
+                frames += 1
+            needs_led_commit = True
+
+        # one commit at the very end
         if needs_key_commit or needs_led_commit:
             if progress:
                 progress("Saving to flash...")

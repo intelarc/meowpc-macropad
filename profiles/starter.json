@@ -1,0 +1,17 @@
+{
+  "version": 1,
+  "name": "Starter",
+  "layers": {
+    "0": {
+      "name": "Main",
+      "keys": {
+        "KEY1": {"type": "keyboard", "keys": "Ctrl+C"},
+        "KEY2": {"type": "keyboard", "keys": "Ctrl+V"},
+        "KEY3": {"type": "keyboard", "keys": "Ctrl+Z"},
+        "KNOB_LEFT": {"type": "media", "action": "volume_down"},
+        "KNOB_PRESS": {"type": "media", "action": "mute"},
+        "KNOB_RIGHT": {"type": "media", "action": "volume_up"}
+      }
+    }
+  }
+}

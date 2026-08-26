@@ -39,11 +39,23 @@ EVENT_SYSTEM_FOREGROUND = 0x0003
 WINEVENT_OUTOFCONTEXT = 0x0000
 PROCESS_QUERY_LIMITED_INFORMATION = 0x1000
 
-WNDPROC = ctypes.WINFUNCTYPE(ctypes.c_longlong, wintypes.HWND, wintypes.UINT,
-                             wintypes.WPARAM, wintypes.LPARAM)
+# On 64-bit Windows WPARAM/LPARAM/LRESULT are pointer-sized. ctypes.wintypes
+# does not always get this right, so pin them explicitly or DefWindowProcW
+# raises OverflowError on real messages.
+WPARAM = ctypes.c_size_t
+LPARAM = ctypes.c_ssize_t
+LRESULT = ctypes.c_ssize_t
+
+WNDPROC = ctypes.WINFUNCTYPE(LRESULT, wintypes.HWND, wintypes.UINT,
+                             WPARAM, LPARAM)
 WINEVENTPROC = ctypes.WINFUNCTYPE(
     None, wintypes.HANDLE, wintypes.DWORD, wintypes.HWND,
     wintypes.LONG, wintypes.LONG, wintypes.DWORD, wintypes.DWORD)
+
+user32.DefWindowProcW.argtypes = [wintypes.HWND, wintypes.UINT, WPARAM, LPARAM]
+user32.DefWindowProcW.restype = LRESULT
+user32.PostMessageW.argtypes = [wintypes.HWND, wintypes.UINT, WPARAM, LPARAM]
+user32.PostMessageW.restype = wintypes.BOOL
 
 
 class GUID(ctypes.Structure):
